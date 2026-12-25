@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akash International University (AIU) | Official Website</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        aiu: {
+                            navy: '#001F5B',
+                            navyLight: '#0A2F7A',
+                            red: '#D6001C',
+                            redDark: '#B00017',
+                            gold: '#F4A900',
+                            goldLight: '#FFC233',
+                            cream: '#FAF8F5',
+                            teal: '#0F6B75',
+                            slate: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle geometric pattern overlay for Hero (matching EXAMPLE.webp) */
+        .hero-geo-bg {
+            background: linear-gradient(135deg, #FAF8F5 0%, #FFFFFF 60%, #F5F2EC 100%);
+            background-image:
+                radial-gradient(circle at 80% 30%, rgba(0, 31, 91, 0.03) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(0, 31, 91, 0.025) 0, rgba(0, 31, 91, 0.025) 1px, transparent 1px, transparent 36px),
+                repeating-linear-gradient(-45deg, rgba(0, 31, 91, 0.025) 0, rgba(0, 31, 91, 0.025) 1px, transparent 1px, transparent 36px);
+        }
+
+        /* Seamless campus photo fade into cream hero background */
+        .campus-blend-mask {
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, black 42%, black 100%),
+                                linear-gradient(to top, transparent 0%, black 16%, black 100%);
+            -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, black 42%, black 100%),
+                        linear-gradient(to top, transparent 0%, black 16%, black 100%);
+            mask-composite: intersect;
+        }
+
+        /* SPA Page transitions */
+        .page-view {
+            display: none;
+            animation: pageFadeIn 0.28s ease-out;
+        }
+        .page-view.active {
+            display: block;
+        }
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Active navigation link underline */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link.active {
+            color: #001F5B;
+            font-weight: 700;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #D6001C;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-900 bg-white antialiased flex flex-col min-h-screen selection:bg-aiu-gold selection:text-aiu-navy">
+
+    <!-- ==================== TWO-TIER HEADER (Matching EXAMPLE.webp) ==================== -->
+    <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-[1440px] mx-auto flex items-stretch">
+            <!-- Left: AIU Inline SVG Logo spanning both rows -->
+            <div class="flex items-center px-4 sm:px-6 lg:px-8 py-3 lg:py-2 border-r border-slate-100 shrink-0">
+                <a href="#home" onclick="navigateTo('home', event)" class="flex items-center focus:outline-none" aria-label="Akash International University Home">
+                    <svg class="h-11 sm:h-13 lg:h-14 w-auto" viewBox="0 0 365 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Torch Flame (Crimson Red) -->
+                        <path d="M77 6 C80 14, 86 19, 85 28 C84 35, 79 38, 76 38 C73 38, 70 34, 71 29 C72 23, 77 18, 77 6 Z" fill="#D6001C"/>
+                        <path d="M87 14 C92 22, 95 28, 92 34 C90 38, 86 40, 82 39 C85 35, 87 30, 87 24 C87 20, 87 17, 87 14 Z" fill="#D6001C"/>
+                        <!-- Torch Cup (Golden Amber) -->
+                        <path d="M62 41 H98 L91 50 H69 L62 41 Z" fill="#F4A900"/>
+                        <path d="M69 52 H91 C90 59, 85 63, 80 63 C75 63, 70 59, 69 52 Z" fill="#F4A900"/>
+                        <!-- AIU Letters (Deep Navy) -->
+                        <text x="12" y="88" font-family="Inter, sans-serif" font-weight="800" font-size="52" fill="#001F5B" letter-spacing="-2">AIU</text>
+                        <!-- Dynamic Swoosh (Crimson Red & Golden Amber) -->
+                        <path d="M4 90 Q45 48 118 46 Q68 58 14 94 Z" fill="#D6001C"/>
+                        <path d="M90 50 Q125 32 152 44 Q122 40 88 56 Z" fill="#F4A900"/>
+                        <!-- Open Book (Navy & Gold) -->
+                        <path d="M18 100 Q50 86 80 100 Q110 86 142 100 Q110 92 80 106 Q50 92 18 100 Z" fill="#001F5B"/>
+                        <path d="M24 94 Q52 80 80 94 Q108 80 136 94 Q108 86 80 99 Q52 86 24 94 Z" fill="#F4A900"/>
+                        <!-- Vertical Divider (Crimson Red) -->
+                        <rect x="164" y="14" width="3.5" height="82" rx="1.75" fill="#D6001C"/>
+                        <!-- Wordmark Text (Deep Navy) -->
+                        <text x="178" y="48" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="38" fill="#001F5B" letter-spacing="-0.5">Akash</text>
+                        <text x="179" y="72" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="21" fill="#001F5B" letter-spacing="0.2">International</text>
+                        <text x="179" y="95" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="21" fill="#001F5B" letter-spacing="0.2">University</text>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Right: Two Stacked Rows (Desktop) -->
+            <div class="hidden lg:flex flex-1 flex-col min-w-0">
+                <!-- Row 1: Top Utility Bar -->
+                <div class="flex items-center justify-between border-b border-slate-100 h-12">
+                    <div class="flex items-center gap-5 pl-6 text-xs font-medium text-slate-600">
+                        <a href="#academic" onclick="navigateTo('academic', event)" class="hover:text-aiu-navy transition-colors">Library</a>
+                        <a href="#contact" onclick="navigateTo('contact', event)" class="hover:text-aiu-navy transition-colors">Jobs</a>
+                        <a href="#about" onclick="navigateTo('about', event)" class="hover:text-aiu-navy transition-colors">Alumni</a>
+
+                        <!-- Pill Buttons -->
+                        <button onclick="openLoginModal('Staff Portal')" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-1 rounded-full transition-colors cursor-pointer">
+                            Staff <i data-lucide="lock" class="w-3 h-3 text-aiu-navy"></i>
+                        </button>
+                        <button onclick="openLoginModal('Student Portal')" class="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-1 rounded-full transition-colors cursor-pointer">
+                            Current Student <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500"></i>
+                        </button>
+                    </div>
+
+                    <!-- Search + Log in Button -->
+                    <div class="flex items-center h-full">
+                        <form onsubmit="handleGlobalSearch(event)" class="flex items-center px-4 h-full border-l border-slate-100">
+                            <i data-lucide="search" class="w-4 h-4 text-aiu-navy mr-2 shrink-0"></i>
+                            <input id="header-search-input" type="text" placeholder="Search here..." class="text-xs text-slate-700 placeholder-slate-400 outline-none w-44 xl:w-56 bg-transparent">
+                        </form>
+                        <button onclick="openLoginModal('AIU Portal')" class="h-full bg-aiu-navy hover:bg-aiu-navyLight text-white text-xs font-bold px-7 flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap">
+                            Log in <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Row 2: Main Navigation Bar (Exact 7 required links) -->
+                <nav class="flex items-center h-13 px-6 gap-5 xl:gap-7" aria-label="Main Navigation">
+                    <a href="#home" data-page="home" onclick="navigateTo('home', event)" class="nav-link active py-3.5 text-xs font-semibold tracking-wide text-slate-700 hover:text-aiu-navy transition-colors uppercase whitespace-nowrap">HOME</a>
+                    <a href="#about" data-page="about" onclick="navigateTo('about', event)" class="nav-link py-3.5 text-xs font-semibold tracking-wide text-slate-700 hover:text-aiu-navy transition-colors uppercase whitespace-nowrap">ABOUT</a>
+                    <a href="#faculties" data-page="faculties" onclick="navigateTo('faculties', event)" class="nav-link py-3.5 text-xs font-semibold tracking-wide text-slate-700 hover:text-aiu-navy transition-colors uppercase whitespace-nowrap">FACULTIES</a>
+                    <a href="#academic" data-page="academic" onclick="navigateTo('academic', event)" class="nav-link py-3.5 text-xs font-semibold tracking-wide text-slate-700 hover:text-aiu-navy transition-colors uppercase whitespace-nowrap">ACADEMIC</a>
+                    <a href="#admission" data-page="admission" onclick="navigateTo('admission', event)" class="nav-link py-3.5 text-xs font-semibold tracking-wide text-slate-700 hover:text-aiu-navy transition-colors uppercase whitespace-nowrap">ADMISSION</a>
+                    <a href="#research" data-page="research" onclick="navigateTo('research', event)" class="nav-link py-3.5 text-xs font-semibold tracking-wide text-slate-700 hover:text-aiu-navy transition-colors uppercase whitespace-nowrap">RESEARCH &amp; PUBLICATIONS</a>
+                    <a href="#contact" data-page="contact" onclick="navigateTo('contact', event)" class="nav-link py-3.5 text-xs font-semibold tracking-wide text-slate-700 hover:text-aiu-navy transition-colors uppercase whitespace-nowrap">CONTACT US</a>
+                </nav>
+            </div>
+
+            <!-- Mobile Controls -->
+            <div class="flex lg:hidden flex-1 items-center justify-end gap-2 px-4">
+                <button onclick="openLoginModal('AIU Portal')" class="bg-aiu-navy text-white text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-1">
+                    Log in <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+                <button id="mobile-menu-btn" class="p-2 rounded-lg text-aiu-navy hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 shadow-lg">
+            <nav class="flex flex-col space-y-1 text-sm font-semibold uppercase text-slate-800">
+                <a href="#home" onclick="navigateTo('home', event)" class="px-3 py-2.5 rounded-lg hover:bg-slate-100">HOME</a>
+                <a href="#about" onclick="navigateTo('about', event)" class="px-3 py-2.5 rounded-lg hover:bg-slate-100">ABOUT</a>
+                <a href="#faculties" onclick="navigateTo('faculties', event)" class="px-3 py-2.5 rounded-lg hover:bg-slate-100">FACULTIES</a>
+                <a href="#academic" onclick="navigateTo('academic', event)" class="px-3 py-2.5 rounded-lg hover:bg-slate-100">ACADEMIC</a>
+                <a href="#admission" onclick="navigateTo('admission', event)" class="px-3 py-2.5 rounded-lg hover:bg-slate-100">ADMISSION</a>
+                <a href="#research" onclick="navigateTo('research', event)" class="px-3 py-2.5 rounded-lg hover:bg-slate-100">RESEARCH &amp; PUBLICATIONS</a>
+                <a href="#contact" onclick="navigateTo('contact', event)" class="px-3 py-2.5 rounded-lg hover:bg-slate-100">CONTACT US</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT (7 Dedicated Pages) ==================== -->
+    <main class="flex-1">
+
+        <!-- ==================== PAGE 1: HOME (Matches EXAMPLE.webp) ==================== -->
+        <section id="page-home" class="page-view active">
+            <!-- Hero Section -->
+            <div class="relative hero-geo-bg overflow-hidden min-h-[540px] lg:min-h-[600px] flex items-center">
+                <!-- Right Side: Seamlessly Blended Campus Photo -->
+                <div class="hidden md:block absolute inset-y-0 right-0 w-[62%] lg:w-[58%] pointer-events-none">
+                    <img
+                        src="CAMPUS IMAGE.jpg"
+                        onerror="this.src='https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=85'"
+                        alt="Akash International University Campus"
+                        class="w-full h-full object-cover object-center campus-blend-mask"
+                    >
+                </div>
+
+                <!-- Hero Foreground Content -->
+                <div class="relative z-10 max-w-[1440px] mx-auto w-full px-6 sm:px-10 lg:px-14 py-14 lg:py-20 flex flex-col justify-between min-h-[540px] lg:min-h-[600px]">
+                    <div class="max-w-xl space-y-6 my-auto">
+                        <p class="text-aiu-teal font-semibold text-sm sm:text-base tracking-wide">
+                            Empowering Minds, Shaping Futures
+                        </p>
+                        <h1 class="text-4xl sm:text-5xl lg:text-[62px] font-extrabold text-slate-900 leading-[1.08] tracking-tight">
+                            Akash International University<span class="text-aiu-red">.</span>
+                        </h1>
+
+                        <!-- 2x2 Action Tiles Grid (Matching EXAMPLE.webp) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 max-w-[460px]">
+                            <!-- Tile 1: Admission (Highlighted Crimson Red) -->
+                            <button onclick="navigateTo('admission', event)" class="group bg-aiu-red hover:bg-aiu-redDark text-white px-5 py-4 flex items-center justify-between shadow-sm transition-all cursor-pointer">
+                                <span class="flex items-center gap-3 font-semibold text-sm">
+                                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                                    Admission
+                                </span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                            </button>
+
+                            <!-- Tile 2: Research -->
+                            <button onclick="navigateTo('research', event)" class="group bg-white hover:border-aiu-navy text-slate-900 border border-slate-200 px-5 py-4 flex items-center justify-between shadow-sm transition-all cursor-pointer">
+                                <span class="flex items-center gap-3 font-semibold text-sm">
+                                    <i data-lucide="flask-conical" class="w-4 h-4 text-aiu-navy"></i>
+                                    Research
+                                </span>
+                            </button>
+
+                            <!-- Tile 3: Faculty -->
+                            <button onclick="navigateTo('faculties', event)" class="group bg-white hover:border-aiu-navy text-slate-900 border border-slate-200 px-5 py-4 flex items-center justify-between shadow-sm transition-all cursor-pointer">
+                                <span class="flex items-center gap-3 font-semibold text-sm">
+                                    <i data-lucide="book-open" class="w-4 h-4 text-aiu-navy"></i>
+                                    Faculty
+                                </span>
+                            </button>
+
+                            <!-- Tile 4: Events -->
+                            <button onclick="document.getElementById('home-events').scrollIntoView({behavior:'smooth'})" class="group bg-white hover:border-aiu-navy text-slate-900 border border-slate-200 px-5 py-4 flex items-center justify-between shadow-sm transition-all cursor-pointer">
+                                <span class="flex items-center gap-3 font-semibold text-sm">
+                                    <i data-lucide="calendar-heart" class="w-4 h-4 text-aiu-navy"></i>
+                                    Events
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Mobile-only campus preview image -->
+                        <div class="md:hidden pt-4">
+                            <img src="CAMPUS IMAGE.jpg" onerror="this.src='https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80'" alt="AIU Campus" class="w-full h-56 object-cover rounded-xl border border-slate-200 shadow-sm">
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row: Location Pin + Carousel Indicator Dots -->
+                    <div class="flex items-center justify-between pt-10">
+                        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 font-medium">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-aiu-navy shrink-0"></i>
+                            <span>Tadigadapa, Vijayawada - 521137, Andhra Pradesh</span>
+                        </div>
+                        <div class="hidden sm:flex items-center gap-1.5">
+                            <span class="w-6 h-1.5 rounded-full bg-white shadow"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-white/60"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-white/60"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-white/60"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key University Stats Strip -->
+            <div class="bg-aiu-navy text-white py-10 border-t-4 border-aiu-gold">
+                <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-aiu-gold">15,000+</div>
+                        <div class="text-xs uppercase tracking-wider text-slate-200 mt-1">Students Enrolled</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-white">850+</div>
+                        <div class="text-xs uppercase tracking-wider text-slate-200 mt-1">Distinguished Faculty</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-aiu-gold">120+</div>
+                        <div class="text-xs uppercase tracking-wider text-slate-200 mt-1">Academic Programs</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-white">40+</div>
+                        <div class="text-xs uppercase tracking-wider text-slate-200 mt-1">Global Partner Universities</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Programs Preview -->
+            <div class="py-16 max-w-7xl mx-auto px-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-aiu-red uppercase tracking-wider">Academics</span>
+                        <h2 class="text-3xl font-extrabold text-aiu-navy mt-1">Featured Programs</h2>
+                    </div>
+                    <button onclick="navigateTo('academic', event)" class="text-sm font-bold text-aiu-navy hover:text-aiu-red inline-flex items-center gap-1 cursor-pointer">
+                        View All Programs <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-aiu-cream p-6 rounded-xl border border-slate-200 hover:border-aiu-navy transition-all">
+                        <span class="text-[11px] font-bold bg-aiu-navy text-white px-2.5 py-1 rounded">Undergraduate</span>
+                        <h3 class="font-bold text-lg text-aiu-navy mt-3">B.Tech Computer Science &amp; AI</h3>
+                        <p class="text-sm text-slate-600 mt-2">Industry-aligned curriculum covering machine learning, cloud computing, and software engineering.</p>
+                    </div>
+                    <div class="bg-aiu-cream p-6 rounded-xl border border-slate-200 hover:border-aiu-navy transition-all">
+                        <span class="text-[11px] font-bold bg-aiu-gold text-aiu-navy px-2.5 py-1 rounded">Postgraduate</span>
+                        <h3 class="font-bold text-lg text-aiu-navy mt-3">Global MBA</h3>
+                        <p class="text-sm text-slate-600 mt-2">Strategic leadership, finance, and analytics tailored for modern multinational enterprises.</p>
+                    </div>
+                    <div class="bg-aiu-cream p-6 rounded-xl border border-slate-200 hover:border-aiu-navy transition-all">
+                        <span class="text-[11px] font-bold bg-aiu-red text-white px-2.5 py-1 rounded">Doctoral</span>
+                        <h3 class="font-bold text-lg text-aiu-navy mt-3">Ph.D. Research Programs</h3>
+                        <p class="text-sm text-slate-600 mt-2">Funded interdisciplinary research across Engineering, Management, Law, and Life Sciences.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Events & Campus Highlights -->
+            <div id="home-events" class="py-16 bg-aiu-slate border-t border-slate-200">
+                <div class="max-w-7xl mx-auto px-6">
+                    <h2 class="text-3xl font-extrabold text-aiu-navy mb-10">Campus Highlights &amp; Upcoming Events</h2>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+                            <img src="CAMPUS IMAGE.jpg" onerror="this.src='https://placehold.co/600x400/001F5B/FFFFFF?text=AIU+Campus'" alt="AIU Main Building" class="w-full h-48 object-cover">
+                            <div class="p-5">
+                                <span class="text-xs font-bold text-aiu-red uppercase">Campus Life</span>
+                                <h3 class="font-bold text-lg text-aiu-navy mt-1">Modern Academic Block</h3>
+                                <p class="text-sm text-slate-600 mt-1">Smart lecture halls, high-speed Wi-Fi, and collaborative student lounges at Tadigadapa.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/0A2F7A/FFFFFF?text=Annual+Summit'" alt="Annual Summit" class="w-full h-48 object-cover">
+                            <div class="p-5">
+                                <span class="text-xs font-bold text-aiu-gold uppercase">Jan 2027</span>
+                                <h3 class="font-bold text-lg text-aiu-navy mt-1">Global Leaders Conclave</h3>
+                                <p class="text-sm text-slate-600 mt-1">Annual symposium bringing together industry pioneers, scholars, and AIU students.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/D6001C/FFFFFF?text=Innovation+Day'" alt="Research Lab" class="w-full h-48 object-cover">
+                            <div class="p-5">
+                                <span class="text-xs font-bold text-aiu-navy uppercase">Feb 2027</span>
+                                <h3 class="font-bold text-lg text-aiu-navy mt-1">National Innovation Expo</h3>
+                                <p class="text-sm text-slate-600 mt-1">Showcasing student startups, robotics prototypes, and sustainability research projects.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2: ABOUT ==================== -->
+        <section id="page-about" class="page-view">
+            <div class="bg-aiu-navy text-white py-14">
+                <div class="max-w-7xl mx-auto px-6">
+                    <span class="text-aiu-gold text-xs font-bold uppercase tracking-wider">About Us</span>
+                    <h1 class="text-4xl font-extrabold mt-2">Akash International University</h1>
+                    <p class="text-slate-200 mt-2 max-w-2xl">Illuminating minds through academic rigor, ethical leadership, and global innovation.</p>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-6 py-16 space-y-16">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-5">
+                        <h2 class="text-3xl font-extrabold text-aiu-navy">Our History, Vision &amp; Mission</h2>
+                        <p class="text-slate-600 leading-relaxed">Founded with a vision to democratize world-class higher education, Akash International University (AIU) serves as a hub of intellectual inquiry in Vijayawada, Andhra Pradesh. Our emblem unites the <strong>Crimson Flame of Knowledge</strong> with the <strong>Open Book of Wisdom</strong>.</p>
+                        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                            <div class="bg-aiu-cream p-5 rounded-xl border-l-4 border-aiu-navy">
+                                <h3 class="font-bold text-aiu-navy mb-1">Vision</h3>
+                                <p class="text-sm text-slate-600">To be a globally respected university fostering innovation, integrity, and lifelong learning.</p>
+                            </div>
+                            <div class="bg-aiu-cream p-5 rounded-xl border-l-4 border-aiu-gold">
+                                <h3 class="font-bold text-aiu-navy mb-1">Mission</h3>
+                                <p class="text-sm text-slate-600">To deliver accessible, research-driven education that prepares ethical leaders for tomorrow.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <img src="CAMPUS IMAGE.jpg" onerror="this.src='https://placehold.co/800x550/001F5B/FFFFFF?text=AIU+Campus'" alt="AIU Campus" class="rounded-2xl shadow-lg w-full h-80 object-cover border border-slate-200">
+                </div>
+
+                <!-- Leadership Message -->
+                <div class="bg-aiu-cream p-8 sm:p-10 rounded-2xl border border-slate-200 grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-3 flex justify-center">
+                        <div class="w-36 h-36 rounded-full bg-aiu-navy text-aiu-gold flex items-center justify-center border-4 border-aiu-gold shadow">
+                            <i data-lucide="user-round" class="w-16 h-16"></i>
+                        </div>
+                    </div>
+                    <div class="md:col-span-9 space-y-3">
+                        <span class="text-xs font-bold text-aiu-red uppercase tracking-wider">Leadership Message</span>
+                        <h3 class="text-2xl font-extrabold text-aiu-navy">From the Desk of the Chancellor</h3>
+                        <p class="text-slate-600 italic leading-relaxed">"At Akash International University, we believe true education transforms both the mind and character. Our goal is to nurture confident, compassionate professionals ready to make a meaningful difference globally."</p>
+                        <p class="font-bold text-sm text-aiu-navy">— Hon. Chancellor, Akash International University</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3: FACULTIES ==================== -->
+        <section id="page-faculties" class="page-view">
+            <div class="bg-aiu-navy text-white py-14">
+                <div class="max-w-7xl mx-auto px-6">
+                    <span class="text-aiu-gold text-xs font-bold uppercase tracking-wider">Academic Schools</span>
+                    <h1 class="text-4xl font-extrabold mt-2">Our Faculties</h1>
+                    <p class="text-slate-200 mt-2">Multidisciplinary excellence led by accomplished scholars and practitioners.</p>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-6 py-16">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 border-t-4 border-t-aiu-navy shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-aiu-navy/10 text-aiu-navy flex items-center justify-center mb-4"><i data-lucide="cpu" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-extrabold text-aiu-navy">Engineering &amp; Technology</h3>
+                        <p class="text-xs font-semibold text-aiu-red mt-1 mb-4">Dean: Dr. R. Venkatesh</p>
+                        <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+                            <li>Computer Science, AI &amp; Machine Learning</li>
+                            <li>Electronics &amp; Communication Engineering</li>
+                            <li>Mechanical Engineering &amp; Robotics</li>
+                            <li>Civil &amp; Smart Infrastructure</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 border-t-4 border-t-aiu-gold shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-aiu-gold/15 text-aiu-navy flex items-center justify-center mb-4"><i data-lucide="briefcase" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-extrabold text-aiu-navy">Management &amp; Commerce</h3>
+                        <p class="text-xs font-semibold text-aiu-red mt-1 mb-4">Dean: Prof. Ananya Reddy</p>
+                        <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+                            <li>Business Administration (BBA / Global MBA)</li>
+                            <li>Finance, Accounting &amp; FinTech</li>
+                            <li>Marketing &amp; Business Analytics</li>
+                            <li>International Trade &amp; Entrepreneurship</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 border-t-4 border-t-aiu-red shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-aiu-red/10 text-aiu-red flex items-center justify-center mb-4"><i data-lucide="atom" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-extrabold text-aiu-navy">Sciences &amp; Humanities</h3>
+                        <p class="text-xs font-semibold text-aiu-red mt-1 mb-4">Dean: Dr. S. Kulkarni</p>
+                        <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+                            <li>Physics, Chemistry &amp; Biotechnology</li>
+                            <li>Mathematics &amp; Data Science</li>
+                            <li>English Literature &amp; Languages</li>
+                            <li>Psychology &amp; Media Studies</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 border-t-4 border-t-aiu-navy shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-aiu-navy/10 text-aiu-navy flex items-center justify-center mb-4"><i data-lucide="scale" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-extrabold text-aiu-navy">Law &amp; Social Sciences</h3>
+                        <p class="text-xs font-semibold text-aiu-red mt-1 mb-4">Dean: Dr. K. Prasad</p>
+                        <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+                            <li>Constitutional &amp; Corporate Law (BA LL.B / LL.M.)</li>
+                            <li>Intellectual Property &amp; Cyber Law</li>
+                            <li>Political Science &amp; Public Policy</li>
+                            <li>Economics &amp; Development Studies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 4: ACADEMIC ==================== -->
+        <section id="page-academic" class="page-view">
+            <div class="bg-aiu-navy text-white py-14">
+                <div class="max-w-7xl mx-auto px-6">
+                    <span class="text-aiu-gold text-xs font-bold uppercase tracking-wider">Programs</span>
+                    <h1 class="text-4xl font-extrabold mt-2">Academic Programs</h1>
+                    <p class="text-slate-200 mt-2">Explore Undergraduate, Postgraduate, and Doctoral degrees.</p>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-6 py-16 space-y-10">
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="switchAcademicTab('ug')" id="acad-tab-ug" class="acad-tab bg-aiu-navy text-white font-bold px-6 py-2.5 rounded-full text-sm cursor-pointer">Undergraduate (UG)</button>
+                    <button onclick="switchAcademicTab('pg')" id="acad-tab-pg" class="acad-tab bg-white text-slate-700 border border-slate-300 font-bold px-6 py-2.5 rounded-full text-sm cursor-pointer">Postgraduate (PG)</button>
+                    <button onclick="switchAcademicTab('phd')" id="acad-tab-phd" class="acad-tab bg-white text-slate-700 border border-slate-300 font-bold px-6 py-2.5 rounded-full text-sm cursor-pointer">Doctoral (Ph.D.)</button>
+                </div>
+                <div id="academic-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 5: ADMISSION ==================== -->
+        <section id="page-admission" class="page-view">
+            <div class="bg-aiu-navy text-white py-14">
+                <div class="max-w-7xl mx-auto px-6">
+                    <span class="text-aiu-gold text-xs font-bold uppercase tracking-wider">Join AIU</span>
+                    <h1 class="text-4xl font-extrabold mt-2">Admissions 2027</h1>
+                    <p class="text-slate-200 mt-2">A transparent, student-friendly admission process with merit scholarships.</p>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-6 py-16 space-y-14">
+                <!-- 4-Step Timeline -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-aiu-cream p-6 rounded-xl border border-slate-200">
+                        <span class="text-2xl font-extrabold text-aiu-navy">01</span>
+                        <h3 class="font-bold text-aiu-navy mt-2">Submit Inquiry</h3>
+                        <p class="text-xs text-slate-600 mt-1">Fill out the online application form with your preferred program.</p>
+                    </div>
+                    <div class="bg-aiu-cream p-6 rounded-xl border border-slate-200">
+                        <span class="text-2xl font-extrabold text-aiu-gold">02</span>
+                        <h3 class="font-bold text-aiu-navy mt-2">Document Review</h3>
+                        <p class="text-xs text-slate-600 mt-1">Verify academic transcripts and eligibility criteria.</p>
+                    </div>
+                    <div class="bg-aiu-cream p-6 rounded-xl border border-slate-200">
+                        <span class="text-2xl font-extrabold text-aiu-navy">03</span>
+                        <h3 class="font-bold text-aiu-navy mt-2">Counseling</h3>
+                        <p class="text-xs text-slate-600 mt-1">One-on-one session and merit scholarship evaluation.</p>
+                    </div>
+                    <div class="bg-aiu-cream p-6 rounded-xl border border-slate-200">
+                        <span class="text-2xl font-extrabold text-aiu-red">04</span>
+                        <h3 class="font-bold text-aiu-navy mt-2">Confirm Seat</h3>
+                        <p class="text-xs text-slate-600 mt-1">Receive your offer letter and complete enrollment.</p>
+                    </div>
+                </div>
+
+                <!-- Eligibility, Fees & Form -->
+                <div class="grid lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                            <div class="bg-aiu-navy text-white px-6 py-4 font-bold">Annual Tuition Overview</div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-aiu-slate text-aiu-navy font-bold">
+                                    <tr><th class="px-6 py-3">Level</th><th class="px-6 py-3">Eligibility</th><th class="px-6 py-3">Fee Range*</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-slate-600">
+                                    <tr><td class="px-6 py-3 font-semibold">UG</td><td class="px-6 py-3">10+2 (55%+)</td><td class="px-6 py-3">₹85K – ₹1.6L</td></tr>
+                                    <tr><td class="px-6 py-3 font-semibold">PG</td><td class="px-6 py-3">Degree (55%+)</td><td class="px-6 py-3">₹1.0L – ₹2.1L</td></tr>
+                                    <tr><td class="px-6 py-3 font-semibold">Ph.D.</td><td class="px-6 py-3">Master's (55%+)</td><td class="px-6 py-3">₹75K – ₹1.2L</td></tr>
+                                </tbody>
+                            </table>
+                            <p class="px-6 py-3 text-[11px] text-slate-500 bg-slate-50">*Merit scholarships up to 100% available for qualifying applicants.</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-white p-8 rounded-2xl border border-slate-200 shadow-md">
+                        <h3 class="text-2xl font-extrabold text-aiu-navy mb-1">Application Inquiry Form</h3>
+                        <p class="text-xs text-slate-500 mb-6">Our Vijayawada admissions team will reach out within 24 hours.</p>
+                        <form id="admission-form" onsubmit="handleAdmissionSubmit(event)" class="space-y-4">
+                            <input type="text" required placeholder="Full Name *" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-aiu-navy outline-none">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <input type="email" required placeholder="Email Address *" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-aiu-navy outline-none">
+                                <input type="tel" required placeholder="Phone Number *" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-aiu-navy outline-none">
+                            </div>
+                            <select required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-aiu-navy outline-none">
+                                <option value="">Select Program Level *</option>
+                                <option>Undergraduate (UG)</option>
+                                <option>Postgraduate (PG)</option>
+                                <option>Doctoral (Ph.D.)</option>
+                            </select>
+                            <textarea rows="3" placeholder="Program of interest or question..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-aiu-navy outline-none"></textarea>
+                            <button type="submit" class="w-full bg-aiu-red hover:bg-aiu-redDark text-white font-bold py-3 rounded-lg transition-colors cursor-pointer">Submit Inquiry</button>
+                        </form>
+                        <div id="admission-success" class="hidden mt-4 p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium">
+                            Thank you! Your admission inquiry has been submitted.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 6: RESEARCH & PUBLICATIONS ==================== -->
+        <section id="page-research" class="page-view">
+            <div class="bg-aiu-navy text-white py-14">
+                <div class="max-w-7xl mx-auto px-6">
+                    <span class="text-aiu-gold text-xs font-bold uppercase tracking-wider">Innovation</span>
+                    <h1 class="text-4xl font-extrabold mt-2">Research &amp; Publications</h1>
+                    <p class="text-slate-200 mt-2">Advancing knowledge through funded labs, peer-reviewed journals, and patents.</p>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-6 py-16 space-y-12">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-aiu-cream p-6 rounded-xl border border-slate-200"><h3 class="font-bold text-aiu-navy">AI &amp; Data Science Lab</h3><p class="text-xs text-slate-600 mt-1">Applied machine learning &amp; automation.</p></div>
+                    <div class="bg-aiu-cream p-6 rounded-xl border border-slate-200"><h3 class="font-bold text-aiu-navy">Green Energy Center</h3><p class="text-xs text-slate-600 mt-1">Renewable micro-grids &amp; storage.</p></div>
+                    <div class="bg-aiu-cream p-6 rounded-xl border border-slate-200"><h3 class="font-bold text-aiu-navy">Policy &amp; Economics Hub</h3><p class="text-xs text-slate-600 mt-1">Sustainable trade &amp; governance.</p></div>
+                    <div class="bg-aiu-cream p-6 rounded-xl border border-slate-200"><h3 class="font-bold text-aiu-navy">Biotech Innovation Lab</h3><p class="text-xs text-slate-600 mt-1">Molecular biology &amp; agri-tech.</p></div>
+                </div>
+
+                <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <h2 class="text-2xl font-extrabold text-aiu-navy">Recent Publications</h2>
+                        <input type="text" id="pub-search" oninput="filterPublications()" placeholder="Filter publications..." class="w-full sm:w-64 px-4 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-aiu-navy outline-none">
+                    </div>
+                    <div class="space-y-4">
+                        <div class="pub-item p-4 rounded-xl border border-slate-200 bg-aiu-slate">
+                            <span class="text-xs font-bold text-aiu-red">2026 • IEEE Transactions</span>
+                            <h4 class="font-bold text-aiu-navy mt-1">Adaptive Neural Architectures for Renewable Micro-Grid Forecasting</h4>
+                            <p class="text-xs text-slate-600 mt-1">Dr. R. Venkatesh, Dr. A. Kumar</p>
+                        </div>
+                        <div class="pub-item p-4 rounded-xl border border-slate-200 bg-aiu-slate">
+                            <span class="text-xs font-bold text-aiu-gold">2026 • Journal of Business Ethics</span>
+                            <h4 class="font-bold text-aiu-navy mt-1">Digital Governance &amp; Sustainable Supply Chains in Emerging Markets</h4>
+                            <p class="text-xs text-slate-600 mt-1">Prof. Ananya Reddy</p>
+                        </div>
+                        <div class="pub-item p-4 rounded-xl border border-slate-200 bg-aiu-slate">
+                            <span class="text-xs font-bold text-aiu-navy">2025 • Nature Biotechnology Review</span>
+                            <h4 class="font-bold text-aiu-navy mt-1">Biodegradable Nanocarriers for Targeted Agricultural Nutrient Delivery</h4>
+                            <p class="text-xs text-slate-600 mt-1">Dr. S. Kulkarni</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 7: CONTACT US ==================== -->
+        <section id="page-contact" class="page-view">
+            <div class="bg-aiu-navy text-white py-14">
+                <div class="max-w-7xl mx-auto px-6">
+                    <span class="text-aiu-gold text-xs font-bold uppercase tracking-wider">Get in Touch</span>
+                    <h1 class="text-4xl font-extrabold mt-2">Contact Us</h1>
+                    <p class="text-slate-200 mt-2">Reach our Vijayawada campus office for admissions and general inquiries.</p>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-6 py-16">
+                <div class="grid lg:grid-cols-12 gap-10">
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-aiu-cream p-7 rounded-2xl border border-slate-200 space-y-5">
+                            <h2 class="text-2xl font-extrabold text-aiu-navy">Official Contact Details</h2>
+                            <div class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-aiu-red shrink-0 mt-0.5"></i>
+                                <div>
+                                    <strong>Akash International University</strong><br>
+                                    Flat No. 401, Lakshmi Nilayam, Tadigadapa,<br>
+                                    Vijayawada - 521137, Andhra Pradesh
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-slate-700">
+                                <i data-lucide="phone" class="w-5 h-5 text-aiu-gold shrink-0"></i>
+                                <div>
+                                    <a href="tel:+919182560947" class="font-semibold hover:text-aiu-navy">+91 91825 60947</a><br>
+                                    <a href="tel:+919948565444" class="font-semibold hover:text-aiu-navy">+91 99485 65444</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-slate-700">
+                                <i data-lucide="mail" class="w-5 h-5 text-aiu-navy shrink-0"></i>
+                                <span>admissions@aiu.edu.in</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-slate-700">
+                                <i data-lucide="clock" class="w-5 h-5 text-aiu-navy shrink-0"></i>
+                                <span>Monday – Saturday: 9:00 AM – 6:00 PM IST</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white p-8 rounded-2xl border border-slate-200 shadow-md">
+                        <h2 class="text-2xl font-extrabold text-aiu-navy mb-2">Send Us a Message</h2>
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4 mt-5">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <input type="text" required placeholder="Your Name *" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-aiu-navy outline-none">
+                                <input type="email" required placeholder="Email Address *" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-aiu-navy outline-none">
+                            </div>
+                            <input type="text" required placeholder="Subject *" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-aiu-navy outline-none">
+                            <textarea rows="4" required placeholder="Write your message... *" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-aiu-navy outline-none"></textarea>
+                            <button type="submit" class="bg-aiu-navy hover:bg-aiu-navyLight text-white font-bold px-8 py-3 rounded-lg transition-colors cursor-pointer">Send Message</button>
+                        </form>
+                        <div id="contact-success" class="hidden mt-4 p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium">
+                            Thank you! Your message has been sent to our Vijayawada office.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-aiu-navy text-slate-300 pt-14 pb-8 border-t-4 border-aiu-gold">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+                <div class="space-y-4">
+                    <div class="bg-white inline-block px-3 py-2 rounded-lg">
+                        <svg class="h-10 w-auto" viewBox="0 0 365 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M77 6 C80 14, 86 19, 85 28 C84 35, 79 38, 76 38 C73 38, 70 34, 71 29 C72 23, 77 18, 77 6 Z" fill="#D6001C"/>
+                            <path d="M87 14 C92 22, 95 28, 92 34 C90 38, 86 40, 82 39 C85 35, 87 30, 87 24 C87 20, 87 17, 87 14 Z" fill="#D6001C"/>
+                            <path d="M62 41 H98 L91 50 H69 L62 41 Z" fill="#F4A900"/>
+                            <path d="M69 52 H91 C90 59, 85 63, 80 63 C75 63, 70 59, 69 52 Z" fill="#F4A900"/>
+                            <text x="12" y="88" font-family="Inter, sans-serif" font-weight="800" font-size="52" fill="#001F5B" letter-spacing="-2">AIU</text>
+                            <path d="M4 90 Q45 48 118 46 Q68 58 14 94 Z" fill="#D6001C"/>
+                            <path d="M90 50 Q125 32 152 44 Q122 40 88 56 Z" fill="#F4A900"/>
+                            <path d="M18 100 Q50 86 80 100 Q110 86 142 100 Q110 92 80 106 Q50 92 18 100 Z" fill="#001F5B"/>
+                            <path d="M24 94 Q52 80 80 94 Q108 80 136 94 Q108 86 80 99 Q52 86 24 94 Z" fill="#F4A900"/>
+                            <rect x="164" y="14" width="3.5" height="82" rx="1.75" fill="#D6001C"/>
+                            <text x="178" y="48" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="38" fill="#001F5B" letter-spacing="-0.5">Akash</text>
+                            <text x="179" y="72" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="21" fill="#001F5B" letter-spacing="0.2">International</text>
+                            <text x="179" y="95" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="21" fill="#001F5B" letter-spacing="0.2">University</text>
+                        </svg>
+                    </div>
+                    <p class="text-xs leading-relaxed">Empowering Minds, Shaping Futures through excellence in higher education, research, and integrity.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-4 border-l-2 border-aiu-gold pl-3">Quick Links</h4>
+                    <ul class="space-y-2 text-xs font-medium">
+                        <li><a href="#home" onclick="navigateTo('home', event)" class="hover:text-aiu-gold">HOME</a></li>
+                        <li><a href="#about" onclick="navigateTo('about', event)" class="hover:text-aiu-gold">ABOUT</a></li>
+                        <li><a href="#faculties" onclick="navigateTo('faculties', event)" class="hover:text-aiu-gold">FACULTIES</a></li>
+                        <li><a href="#academic" onclick="navigateTo('academic', event)" class="hover:text-aiu-gold">ACADEMIC</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-4 border-l-2 border-aiu-gold pl-3">Explore More</h4>
+                    <ul class="space-y-2 text-xs font-medium">
+                        <li><a href="#admission" onclick="navigateTo('admission', event)" class="hover:text-aiu-gold">ADMISSION</a></li>
+                        <li><a href="#research" onclick="navigateTo('research', event)" class="hover:text-aiu-gold">RESEARCH &amp; PUBLICATIONS</a></li>
+                        <li><a href="#contact" onclick="navigateTo('contact', event)" class="hover:text-aiu-gold">CONTACT US</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-4 border-l-2 border-aiu-gold pl-3">Contact Us</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li>Flat No. 401, Lakshmi Nilayam, Tadigadapa, Vijayawada - 521137, Andhra Pradesh</li>
+                        <li>+91 91825 60947</li>
+                        <li>+91 99485 65444</li>
+                        <li>admissions@aiu.edu.in</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-slate-400">
+                &copy; 2026 Akash International University (AIU). All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Portal Login Modal (Non-blocking UI) -->
+    <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="login-modal-title" class="text-lg font-extrabold text-aiu-navy">AIU Portal Log in</h3>
+                <button onclick="closeLoginModal()" class="text-slate-400 hover:text-slate-700 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-3">
+                <input type="text" required placeholder="Student / Staff ID or Email" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-aiu-navy">
+                <input type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-aiu-navy">
+                <button type="submit" class="w-full bg-aiu-navy hover:bg-aiu-navyLight text-white font-bold py-2.5 rounded-lg text-sm cursor-pointer">Sign In</button>
+            </form>
+            <p id="login-status" class="hidden mt-3 text-xs text-emerald-700 font-medium text-center">Portal demo: authentication is disabled in preview mode.</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        // SPA Page Router
+        function navigateTo(pageId, event) {
+            if (event) event.preventDefault();
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) link.classList.add('active');
+            });
+
+            document.getElementById('mobile-menu').classList.add('hidden');
+            window.location.hash = pageId;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.replace('#', '');
+            const valid = ['home', 'about', 'faculties', 'academic', 'admission', 'research', 'contact'];
+            if (valid.includes(hash)) navigateTo(hash);
+            switchAcademicTab('ug');
+        });
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Header Search Handler
+        function handleGlobalSearch(e) {
+            e.preventDefault();
+            const q = document.getElementById('header-search-input').value.trim().toLowerCase();
+            if (!q) return;
+            if (q.includes('admis') || q.includes('fee')) navigateTo('admission');
+            else if (q.includes('res') || q.includes('pub')) navigateTo('research');
+            else if (q.includes('fac')) navigateTo('faculties');
+            else if (q.includes('cont') || q.includes('addr')) navigateTo('contact');
+            else if (q.includes('about')) navigateTo('about');
+            else navigateTo('academic');
+        }
+
+        // Academic Programs Tabs
+        const acadData = {
+            ug: [
+                { name: "B.Tech Computer Science", dur: "4 Years", elig: "10+2 PCM (55%+)", desc: "AI, Machine Learning, Cloud & Software Engineering." },
+                { name: "BBA (Hons)", dur: "3–4 Years", elig: "10+2 Any Stream", desc: "Global Finance, Marketing & Entrepreneurship." },
+                { name: "B.Sc Biotechnology", dur: "3 Years", elig: "10+2 BiPC/MPC", desc: "Genetics, Microbiology & Molecular Biology." },
+                { name: "BA LL.B (Hons)", dur: "5 Years", elig: "10+2 (50%+)", desc: "Integrated Legal Studies & Moot Court Training." },
+                { name: "B.Pharm", dur: "4 Years", elig: "10+2 BiPC/MPC", desc: "Pharmaceutical Chemistry & Clinical Practice." },
+                { name: "BA Psychology & Media", dur: "3 Years", elig: "10+2 Any Stream", desc: "Behavioral Science & Digital Communications." }
+            ],
+            pg: [
+                { name: "M.Tech AI & Data Science", dur: "2 Years", elig: "B.Tech / B.E.", desc: "Deep Learning, Big Data & Research Systems." },
+                { name: "Global MBA", dur: "2 Years", elig: "Any Degree (55%+)", desc: "Strategic Leadership & Executive Management." },
+                { name: "M.Sc Physics / Chemistry", dur: "2 Years", elig: "B.Sc Relevant", desc: "Advanced Applied Sciences & Lab Research." },
+                { name: "LL.M.", dur: "1 Year", elig: "LL.B Degree", desc: "Corporate, Cyber & International Law." },
+                { name: "Master of Public Health", dur: "2 Years", elig: "Health/Science Degree", desc: "Epidemiology & Healthcare Management." },
+                { name: "M.A. Economics", dur: "2 Years", elig: "Any Degree", desc: "Econometrics & Global Development Policy." }
+            ],
+            phd: [
+                { name: "Ph.D. Engineering", dur: "3–5 Years", elig: "M.Tech (55%+)", desc: "Funded research in AI, Robotics & Clean Energy." },
+                { name: "Ph.D. Management", dur: "3–5 Years", elig: "MBA / M.Com (55%+)", desc: "Corporate Governance & Financial Systems." },
+                { name: "Ph.D. Life Sciences", dur: "3–5 Years", elig: "M.Sc (55%+)", desc: "Biotech, Genomics & Sustainable Agriculture." }
+            ]
+        };
+
+        function switchAcademicTab(level) {
+            document.querySelectorAll('.acad-tab').forEach(btn => {
+                btn.className = 'acad-tab bg-white text-slate-700 border border-slate-300 font-bold px-6 py-2.5 rounded-full text-sm cursor-pointer';
+            });
+            document.getElementById(`acad-tab-${level}`).className = 'acad-tab bg-aiu-navy text-white font-bold px-6 py-2.5 rounded-full text-sm cursor-pointer';
+
+            document.getElementById('academic-grid').innerHTML = acadData[level].map(item => `
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:border-aiu-navy transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="bg-aiu-gold/15 text-aiu-navy text-xs font-bold px-2.5 py-1 rounded-full">${item.dur}</span>
+                            <span class="text-[11px] font-medium text-slate-500">${item.elig}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-aiu-navy mb-2">${item.name}</h3>
+                        <p class="text-sm text-slate-600 mb-4">${item.desc}</p>
+                    </div>
+                    <button onclick="navigateTo('admission', event)" class="text-aiu-red font-bold text-xs hover:underline cursor-pointer text-left">Apply Now &rarr;</button>
+                </div>
+            `).join('');
+        }
+
+        function filterPublications() {
+            const q = document.getElementById('pub-search').value.toLowerCase();
+            document.querySelectorAll('.pub-item').forEach(el => {
+                el.style.display = el.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+            });
+        }
+
+        function handleAdmissionSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            document.getElementById('admission-success').classList.remove('hidden');
+        }
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            document.getElementById('contact-success').classList.remove('hidden');
+        }
+
+        function openLoginModal(title) {
+            document.getElementById('login-modal-title').textContent = title + ' Log in';
+            document.getElementById('login-status').classList.add('hidden');
+            document.getElementById('login-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            document.getElementById('login-status').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
